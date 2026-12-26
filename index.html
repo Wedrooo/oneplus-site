@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oneplus Studio</title>
+<meta name="claude:search" content="Portfolio website for Oneplus, a Milan branding and strategy studio. One full-screen image at a time, centred on white; clicking the left or right half steps through every project in sequence while the project name and discipline re-type themselves in the top bar. An About and Contact veil lists services, clients, team and studio address. Set entirely in a bold serif.">
+<meta name="description" content="Oneplus is an independent branding and design studio in Milan, working at the intersection of strategy, culture and design.">
+<style>
+@font-face{font-family:"Bradford";src:url(fonts/BradfordLL-Bold.woff2) format("woff2");font-weight:400 900;font-display:block}
+:root{color-scheme:light;--bg:#fff;--ink:#000;--ghost:#e6e6e6;--ease:cubic-bezier(.85,0,.15,1)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:11.5px/1.12 "Bradford",Georgia,serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit;text-align:left}
+a:hover,button.t:hover{text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 16px;padding:16px 20px;pointer-events:none}
+header>*{pointer-events:auto}
+#h1{grid-column:1/3}#h2{grid-column:3/6}#h3{grid-column:6/8}
+#about-btn{grid-column:11/13;justify-self:end}
+@media(max-width:700px){header{grid-template-columns:1fr 1fr auto;gap:2px 12px;padding:14px 14px}#h1{grid-column:1}#h2{grid-column:2}#h3{display:none}#about-btn{grid-column:3}}
+</style>
+<header>
+  <span id="h1">Oneplus Studio</span>
+  <span id="h2">Branding &amp; strategy</span>
+  <span id="h3"></span>
+  <button class="t" id="about-btn" aria-haspopup="dialog">About + Contact</button>
+</header>
+
+<style>
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:96px 11vw 96px}
+#stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none;opacity:0;transition:opacity .35s var(--ease)}
+#stage img.in{opacity:1}
+#ghost{position:absolute;left:11vw;top:50%;transform:translateY(-50%);color:var(--ghost);font-size:clamp(18px,2.4vw,30px);letter-spacing:-.01em;pointer-events:none;opacity:0;transition:opacity .2s}
+#ghost.on{opacity:1}
+.half{position:fixed;top:0;bottom:0;width:50%;z-index:2}
+#prev{left:0;cursor:w-resize}#next{right:0;cursor:e-resize}
+@media(max-width:700px){#stage{padding:72px 16px 56px}#ghost{left:16px}}
+</style>
+<main id="stage" aria-live="polite">
+  <div id="ghost">Oneplus Studio</div>
+  <img id="pic" alt="">
+</main>
+<button class="half" id="prev" aria-label="Previous image"></button>
+<button class="half" id="next" aria-label="Next image"></button>
+
+<style>
+#about{position:fixed;inset:0;z-index:10;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
+#about.on{opacity:1;visibility:visible;transition:opacity .45s var(--ease)}
+#about .g{min-height:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 16px;padding:16px 20px 20px}
+#about .c1{grid-column:1/3}
+#about .c2{grid-column:3/6;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+#about .c3{grid-column:6/8}
+#about .c4{grid-column:11/13;justify-self:end}
+#about p{margin-bottom:12px}
+@media(max-width:700px){#about .g{grid-template-columns:1fr auto;padding:14px;gap:24px 12px}#about .c1{grid-column:1;grid-row:2}#about .c2{grid-column:1/3;grid-row:3}#about .c3{grid-column:1;grid-row:1}#about .c4{grid-column:2;grid-row:1}}
+</style>
+<section id="about" role="dialog" aria-modal="true" aria-label="About and contact">
+  <div class="g">
+    <div class="c1">
+      Brand strategy<br>Visual identity<br>Art direction<br>Editorial design<br>Campaigns<br>Hospitality concepts<br>Packaging<br>Cultural projects
+    </div>
+    <div class="c2">
+      <div>
+        <p>Independent branding and design studio based in Milan, working at the intersection of strategy, culture and design. Branding, for us, is the construction of meaning and long-term positioning — research is part of the work, and strategy and design are never separated.</p>
+        <p>Selected clients<br>Addio, Ascend Beyond, Balay, Big Ghost Ltd, Eridano, Hotiday, Jake La Furia, Neit, Paparazzai, Sportmax, Versace Jeans Couture</p>
+        <p>Founders<br>Pietro Avolio<br>Aaron Capobianco<br>Giovanni De Felice<br>Matteo Bonato</p>
+        <p>Office<br>Corso Lodi 4<br>Milano</p>
+      </div>
+      <div>
+        
+        <p>© 2026 Oneplus Studio<br>Typeface Bradford LL</p>
+      </div>
+    </div>
+    <div class="c3"></div>
+    <div class="c4"><button class="t" id="about-close">Close</button></div>
+  </div>
+</section>
+
+<script>
+{
+const IMG={"Addio":[["img/addio-01.jpg",1080,1350],["img/addio-02.jpg",1440,1800],["img/addio-03.jpg",1440,1800],["img/addio-04.jpg",1440,1800],["img/addio-05.jpg",1080,1350],["img/addio-06.jpg",1440,1800],["img/addio-07.jpg",1080,1350],["img/addio-08.jpg",1440,1800],["img/addio-09.jpg",1146,1432]],"Ascend Beyond":[["img/ascend-beyond-01.jpg",1080,1350],["img/ascend-beyond-02.jpg",1080,1350],["img/ascend-beyond-03.jpg",1080,1350],["img/ascend-beyond-04.jpg",1080,1350],["img/ascend-beyond-05.jpg",1080,1350],["img/ascend-beyond-06.jpg",1080,1350],["img/ascend-beyond-07.jpg",1350,1800],["img/ascend-beyond-08.jpg",1080,1350],["img/ascend-beyond-09.jpg",1440,1800],["img/ascend-beyond-10.jpg",1440,1800],["img/ascend-beyond-11.jpg",1080,1350],["img/ascend-beyond-12.jpg",1080,1350]],"Balay":[["img/balay-01.jpg",1101,1464],["img/balay-02.jpg",1101,1464],["img/balay-03.jpg",1101,1464],["img/balay-04.jpg",1101,1464],["img/balay-05.jpg",1101,1464],["img/balay-06.jpg",1101,1464],["img/balay-07.jpg",1101,1464],["img/balay-08.jpg",1101,1464]],"Bazuko":[["img/bazuko-01.jpg",1440,1800],["img/bazuko-02.jpg",1440,1800],["img/bazuko-03.jpg",1440,1800],["img/bazuko-04.jpg",1440,1800],["img/bazuko-05.jpg",1440,1800],["img/bazuko-06.jpg",1440,1800],["img/bazuko-07.jpg",1440,1800],["img/bazuko-08.jpg",1440,1800]],"DNSMM":[["img/dnsmm-01.jpg",1350,1800],["img/dnsmm-02.jpg",1351,1800],["img/dnsmm-03.jpg",1351,1800],["img/dnsmm-04.jpg",1351,1800],["img/dnsmm-05.jpg",1351,1800],["img/dnsmm-06.jpg",1351,1800],["img/dnsmm-07.jpg",1351,1800],["img/dnsmm-08.jpg",1351,1800],["img/dnsmm-09.jpg",1351,1800],["img/dnsmm-10.jpg",1351,1800],["img/dnsmm-11.jpg",1351,1800],["img/dnsmm-12.jpg",1351,1800],["img/dnsmm-13.jpg",1351,1800]],"Eridano":[["img/eridano-01.jpg",1350,1800],["img/eridano-02.jpg",1350,1800],["img/eridano-03.jpg",1440,1800],["img/eridano-04.jpg",1440,1800],["img/eridano-05.jpg",1440,1800],["img/eridano-06.jpg",1440,1800],["img/eridano-07.jpg",1440,1800],["img/eridano-08.jpg",1440,1800],["img/eridano-09.jpg",1440,1800]],"Fame":[["img/fame-01.jpg",1800,1800],["img/fame-02.jpg",1800,1800],["img/fame-03.jpg",1800,1800],["img/fame-04.jpg",1800,1800],["img/fame-05.jpg",1800,1800],["img/fame-06.jpg",1800,1800]],"Hotiday":[["img/hotiday-01.jpg",1428,1800],["img/hotiday-02.jpg",1178,1335]],"Neit":[["img/neit-01.jpg",1440,1800],["img/neit-02.jpg",1800,1350],["img/neit-03.jpg",1440,1800],["img/neit-04.jpg",1440,1800],["img/neit-05.jpg",1440,1800],["img/neit-06.jpg",1440,1800],["img/neit-07.jpg",1440,1800],["img/neit-08.jpg",1080,1350],["img/neit-09.jpg",1440,1800],["img/neit-10.jpg",1800,1350],["img/neit-11.jpg",1800,1350],["img/neit-12.jpg",1800,1350],["img/neit-13.jpg",1800,1350]],"Paparazzi":[["img/paparazzi-01.jpg",1440,1800],["img/paparazzi-02.jpg",1440,1800],["img/paparazzi-03.jpg",896,1200],["img/paparazzi-04.jpg",1491,1800],["img/paparazzi-05.jpg",1440,1800],["img/paparazzi-06.jpg",1440,1800],["img/paparazzi-07.jpg",1440,1800]],"Sin Plan":[["img/sin-plan-01.jpg",1350,1800],["img/sin-plan-02.jpg",1350,1800],["img/sin-plan-03.jpg",1350,1800],["img/sin-plan-04.jpg",1350,1800],["img/sin-plan-05.jpg",1350,1800],["img/sin-plan-06.jpg",1350,1800],["img/sin-plan-07.jpg",1350,1800],["img/sin-plan-08.jpg",1350,1800],["img/sin-plan-09.jpg",1350,1800],["img/sin-plan-10.jpg",1350,1800],["img/sin-plan-11.jpg",1350,1800],["img/sin-plan-12.jpg",1350,1800],["img/sin-plan-13.jpg",1350,1800],["img/sin-plan-14.jpg",1350,1800]],"SportMax":[["img/sportmax-01.jpg",1080,1350],["img/sportmax-02.jpg",1080,1350],["img/sportmax-03.jpg",1080,1350],["img/sportmax-04.jpg",1000,1333],["img/sportmax-05.jpg",1000,1333],["img/sportmax-06.jpg",1000,1333],["img/sportmax-07.jpg",1000,1333],["img/sportmax-08.jpg",1440,1800],["img/sportmax-09.jpg",1440,1800],["img/sportmax-10.jpg",1440,1800],["img/sportmax-11.jpg",1440,1800],["img/sportmax-12.jpg",1440,1800],["img/sportmax-13.jpg",1440,1800],["img/sportmax-14.jpg",1440,1800],["img/sportmax-15.jpg",1080,1350]],"Versace 2":[["img/versace-2-01.jpg",1080,1350],["img/versace-2-02.jpg",1080,1350],["img/versace-2-03.jpg",1080,1350],["img/versace-2-04.jpg",1080,1350],["img/versace-2-05.jpg",1080,1350],["img/versace-2-06.jpg",1080,1350],["img/versace-2-07.jpg",1440,1800]]};
+const P=[
+ {k:"Sin Plan",s:"sin-plan",t:"Sin Plan",d:"Pop-up identity, Neit Out"},
+ {k:"Addio",s:"addio",t:"Addio",d:"Editorial identity"},
+ {k:"SportMax",s:"sportmax",t:"Sportmax",d:"Show & lookbook content"},
+ {k:"DNSMM",s:"dove-non-si-muore-mai",t:"Dove non si muore mai",d:"Book design"},
+ {k:"Bazuko",s:"bazuko",t:"Bazuko",d:"Record artwork, Crimeapple & Big Ghost Ltd"},
+ {k:"Neit",s:"neit",t:"Neit",d:"Campaign art direction"},
+ {k:"Eridano",s:"eridano",t:"Eridano",d:"Editorial design"},
+ {k:"Paparazzi",s:"paparazzai",t:"Paparazzai",d:"Campaign & identity"},
+ {k:"Ascend Beyond",s:"ascend-beyond",t:"Ascend Beyond",d:"Collection presentation & labels"},
+ {k:"Fame",s:"fame",t:"Fame",d:"Album artwork, Jake La Furia"},
+ {k:"Balay",s:"balay",t:"Balay",d:"Book design, Atlas of Objects"},
+ {k:"Versace 2",s:"versace-jeans-couture",t:"Versace Jeans Couture",d:"Campaign roll-out, SS24"},
+ {k:"Hotiday",s:"hotiday",t:"Hotiday",d:"Brand identity & illustration"}
+].filter(p=>(IMG[p.k]||[]).length);
+const S=P.flatMap(p=>IMG[p.k].map((m,i,a)=>({p,src:m[0],w:m[1],h:m[2],i:i+1,n:a.length,id:`${p.s}-${i+1}`})));
+const $=id=>document.getElementById(id);
+const pic=$("pic"),ghost=$("ghost");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* letter re-typing */
+const GL="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ&—";
+function type(el,txt){
+  if(el._t===txt)return;el._t=txt;cancelAnimationFrame(el._r);
+  if(still){el.textContent=txt;return}
+  const from=el.textContent,len=Math.max(from.length,txt.length),t0=performance.now();
+  const step=now=>{
+    const k=(now-t0)/420;let out="";
+    for(let j=0;j<len;j++){
+      const lock=j/len*0.7+0.3;
+      if(k>=lock)out+=txt[j]||"";
+      else if(k>lock-0.3&&txt[j]&&txt[j]!==" ")out+=GL[(Math.random()*GL.length)|0];
+      else out+=from[j]||"";
+    }
+    el.textContent=out;
+    if(k<1)el._r=requestAnimationFrame(step);else el.textContent=txt;
+  };
+  el._r=requestAnimationFrame(step);
+}
+
+/* slides */
+let cur=-1,tok=0;
+const cache=new Map();
+function load(src){if(!cache.has(src)){const im=new Image();im.decoding="async";im.src=src;cache.set(src,im.decode?im.decode().catch(()=>{}):Promise.resolve())}return cache.get(src)}
+function show(i,push=true){
+  i=(i+S.length)%S.length;if(i===cur)return;
+  const same=cur>=0&&S[cur].p===S[i].p;cur=i;const s=S[i],my=++tok;
+  type($("h1"),s.p.t);type($("h2"),s.p.d);type($("h3"),String(s.i).padStart(2,"0")+"/"+String(s.n).padStart(2,"0"));
+  pic.classList.remove("in");
+  const slow=setTimeout(()=>{if(my===tok)ghost.classList.add("on")},same?260:120);
+  load(s.src).then(()=>{if(my!==tok)return;clearTimeout(slow);ghost.classList.remove("on");
+    pic.src=s.src;pic.width=s.w;pic.height=s.h;pic.alt=`${s.p.t}, ${s.i} of ${s.n} — Oneplus Studio`;
+    requestAnimationFrame(()=>pic.classList.add("in"));
+    [1,2,-1].forEach(d=>load(S[(i+d+S.length)%S.length].src));
+  });
+  document.title=`${s.p.t} — ${s.p.d} | Oneplus Studio`;
+  if(push&&location.hash!=="#"+s.id)history.replaceState(null,"","#"+s.id);
+}
+const go=d=>show(cur+d);
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+
+let lock=0;
+addEventListener("wheel",e=>{if(about.classList.contains("on"))return;e.preventDefault();
+  const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+  if(Math.abs(d)<10||Date.now()<lock)return;lock=Date.now()+700;go(d>0?1:-1)},{passive:false});
+let tx=null;
+addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40&&!about.classList.contains("on"))go(dx<0?1:-1)},{passive:true});
+
+/* about */
+const about=$("about");
+const setAbout=on=>{about.classList.toggle("on",on);if(on)$("about-close").focus();else $("about-btn").focus()};
+$("about-btn").onclick=()=>setAbout(true);$("about-close").onclick=()=>setAbout(false);
+addEventListener("keydown",e=>{
+  if(about.classList.contains("on")){if(e.key==="Escape")setAbout(false);return}
+  if(e.key==="ArrowRight"||e.key==="ArrowDown"||e.key===" ")go(1);
+  else if(e.key==="ArrowLeft"||e.key==="ArrowUp")go(-1);
+});
+
+/* start */
+const fromHash=()=>{const h=location.hash.slice(1);if(h==="about"){setAbout(true);return 0}const i=S.findIndex(s=>s.id===h);if(i<0){const j=S.findIndex(s=>s.p.s===h);return j<0?0:j}return i};
+addEventListener("hashchange",()=>show(fromHash(),false));
+document.fonts.ready.then(()=>show(fromHash(),false));
+}
+</script>
+</body>
+</html>
