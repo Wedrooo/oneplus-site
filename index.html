@@ -112,9 +112,9 @@ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* fade to white, swap, fade back */
 const EZ="cubic-bezier(.85,0,.15,1)";
-function type(el,txt){
+function type(el,txt,now){
   if(el._t===txt)return;el._t=txt;
-  if(still||!el.textContent||!el.animate){el.textContent=txt;return}
+  if(now||still||!el.textContent||!el.animate){el.getAnimations&&el.getAnimations().forEach(x=>x.cancel());el.textContent=txt;return}
   el.getAnimations().forEach(a=>a.cancel());
   const out=el.animate([{opacity:1},{opacity:0}],{duration:220,easing:EZ,fill:"forwards"});
   out.onfinish=()=>{if(el._t!==txt)return;el.textContent=txt;out.cancel();el.animate([{opacity:0},{opacity:1}],{duration:260,easing:EZ})};
@@ -127,7 +127,7 @@ function load(src){if(!cache.has(src)){const im=new Image();im.decoding="async";
 function show(i,push=true){
   i=(i+S.length)%S.length;if(i===cur)return;
   const same=cur>=0&&S[cur].p===S[i].p;cur=i;const s=S[i],my=++tok;
-  type($("h1"),s.p.t);type($("h2"),s.p.d);type($("h3"),String(s.i).padStart(2,"0")+"/"+String(s.n).padStart(2,"0"));
+  type($("h1"),s.p.t);type($("h2"),s.p.d);type($("h3"),String(s.i).padStart(2,"0")+"/"+String(s.n).padStart(2,"0"),same);
   pic.classList.remove("in");
   const slow=setTimeout(()=>{if(my===tok)ghost.classList.add("on")},same?260:120);
   load(s.src).then(()=>{if(my!==tok)return;clearTimeout(slow);ghost.classList.remove("on");
